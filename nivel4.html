@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Python - Nivel 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🐍 Academia Python</h1>
+    </header>
+
+    <main class="container">
+        <h2>Nivel 4 - El Bucle <code>for</code></h2>
+
+        <div class="challenge">
+            <p><strong>Desafío 1:</strong> Escribe un bucle <code>for</code> que muestre los números del 1 al 5 (inclusive) usando <code>print()</code>.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Recuerda que <code>range(inicio, fin)</code> va hasta <em>fin-1</em>.
+            </div>
+            <textarea id="solucion1" rows="3" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn1" onclick="verificar(1)">Verificar</button>
+            <div id="feedback1" class="feedback hidden"></div>
+        </div>
+
+        <div class="challenge">
+            <p><strong>Desafío 2:</strong> Escribe un bucle <code>for</code> que recorra la palabra <code>"Python"</code> y muestre cada letra.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Puedes usar <code>for letra in "Python":</code>.
+            </div>
+            <textarea id="solucion2" rows="3" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn2" onclick="verificar(2)">Verificar</button>
+            <div id="feedback2" class="feedback hidden"></div>
+        </div>
+
+        <div class="challenge">
+            <p><strong>Desafío 3:</strong> Crea un bucle <code>for</code> que sume los números del 1 al 10 y guarde el resultado en la variable <code>suma</code>.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Empieza con <code>suma = 0</code> y dentro del bucle usa <code>suma += numero</code>.
+            </div>
+            <textarea id="solucion3" rows="5" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn3" onclick="verificar(3)">Verificar</button>
+            <div id="feedback3" class="feedback hidden"></div>
+        </div>
+
+        <a href="nivel5.html" id="siguienteNivel" class="hidden">¡Nivel Completado! Ir al Nivel 5 ></a>
+
+    </main>
+
+    <footer>
+        <p>Desarrollado por: Sebastian Cortazzo Seoane</p>
+		<img src="https://protecciondatos-lopd.com/empresas/wp-content/uploads/2021/05/licencias-creative-commons-02.png" alt="Licencia Creative Commons SA-NC">		
+    </footer>
+	
+	<script>
+        // 1. Soluciones correctas y estado del desafío
+        const soluciones = [
+			`for i in range(1, 6):
+				print(i)`,
+			`for letra in "Python":
+				print(letra)`,
+			`suma=0
+			for i in range(1, 11):
+				suma=suma+i`
+        ];
+        let desafiosCompletados = [false, false, false];
+
+		// Normalizar respuesta del usuario
+		function normalizar(codigo) {
+			return codigo
+				.trim()
+				.replace(/\s*=\s*/g, '=')   // quita espacios alrededor de =
+				.replace(/\s*\+=\s*/g, '+=') // quita espacios alrededor de +=
+				.replace(/\s*!=\s*/g, '!=')   // quita espacios en !=
+				.replace(/\s*,\s*/g, ',')   // quita espacios alrededor de =
+				.replace(/\s*for\s*/g, 'for ')
+				.replace(/\s*in\s*/g, ' in ')
+				.replace(/"/g, "'")
+				.replace(/[ \t]+/g, ' ')     // colapsa múltiples espacios
+				.replace(/\r/g, '');         // quita retornos de carro (Windows)
+		}
+
+        // 2. Verificar la respuesta
+        function verificar(numeroDesafio) {
+            const index = numeroDesafio - 1;
+			
+            // Obtener elemento del feedback y respuesta del usuario			
+            const feedbackEl = document.getElementById('feedback' + numeroDesafio);
+            const textareaEl = document.getElementById('solucion' + numeroDesafio);
+            const botonEl = document.getElementById('btn' + numeroDesafio);
+
+            let respuestaUsuario = normalizar(textareaEl.value);
+			let solucionNormalizada = normalizar(soluciones[index]);
+
+            // 3. Comparar respuestas
+            if (respuestaUsuario === solucionNormalizada) {
+                feedbackEl.textContent = '¡Correcto! Has dominado el bucle for.';
+                feedbackEl.className = 'feedback success';
+                desafiosCompletados[index] = true;
+                // Deshabilitar área de texto y botón para no poder cambiar respuesta				
+                textareaEl.disabled = true;
+                botonEl.disabled = true;
+            } else {
+                feedbackEl.textContent = 'Revisa la sintaxis de tu bucle for.';
+                feedbackEl.className = 'feedback error';
+            }
+
+            feedbackEl.classList.remove('hidden');// Mostrar el feedback
+            revisarProgreso();// Comprobar si se han completado todos los desafíos
+        }
+
+        // 4. Revisar el progreso general del nivel
+		function revisarProgreso() {
+			const todosCompletados = desafiosCompletados.every(estado => estado === true);
+			const link = document.getElementById('siguienteNivel');
+			if (todosCompletados) {
+				link.classList.remove('hidden');
+			} else {
+				link.classList.add('hidden');
+			}
+		}
+    </script>
+</body>
+</html>

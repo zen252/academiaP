@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Python - Nivel 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🐍 Academia Python</h1>
+    </header>
+
+    <main class="container">
+        <h2>Nivel 2 - La Función `print()`</h2>
+
+        <div class="challenge">
+            <p><strong>Desafío 1:</strong> Utiliza la función <code>print()</code> para mostrar el mensaje de texto "Hola, mundo" en la pantalla.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Para imprimir texto, debes ponerlo entre comillas dentro de los paréntesis. La sintaxis es: <code>print("tu_texto")</code>
+            </div>
+            <textarea id="solucion1" rows="2" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn1" onclick="verificar(1)">Verificar</button>
+            <div id="feedback1" class="feedback hidden"></div>
+        </div>
+
+        <div class="challenge">
+            <p><strong>Desafío 2:</strong> Ahora, usa <code>print()</code> para mostrar el número entero 1989 (año en que surgió Python gracias a Guido van Rossum).</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Recuerda que los números se escriben sin comillas. La sintaxis es: <code>print(tu_numero)</code>
+            </div>
+            <textarea id="solucion2" rows="2" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn2" onclick="verificar(2)">Verificar</button>
+            <div id="feedback2" class="feedback hidden"></div>
+        </div>
+
+        <div class="challenge">
+            <p><strong>Desafío 3:</strong> Muestra el texto "Nivel:" y el número 2 en una sola línea, usando un único <code>print()</code>.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Puedes pasar múltiples argumentos a <code>print()</code> separándolos por comas. Sintaxis: <code>print("texto", numero)</code>
+            </div>
+            <textarea id="solucion3" rows="2" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn3" onclick="verificar(3)">Verificar</button>
+            <div id="feedback3" class="feedback hidden"></div>
+        </div>
+
+        <a href="nivel3.html" id="siguienteNivel" class="hidden">¡Nivel Completado! Ir al Nivel 3 ></a>
+
+    </main>
+
+    <footer>
+        <p>Desarrollado por: Sebastian Cortazzo Seoane</p>
+		<img src="https://protecciondatos-lopd.com/empresas/wp-content/uploads/2021/05/licencias-creative-commons-02.png" alt="Licencia Creative Commons SA-NC">		
+    </footer>
+
+    <script>
+        // 1. Soluciones correctas y estado de cada desafío
+        const soluciones = [
+            'print("Hola, mundo")',
+            'print(1989)',
+            'print("Nivel:", 2)'
+        ];
+        let desafiosCompletados = [false, false, false];
+
+        // 2. Verificar la respuesta
+        function verificar(numeroDesafio) {
+            const index = numeroDesafio - 1;
+
+            // Obtener elemento del feedback y respuesta del usuario
+            const feedbackEl = document.getElementById('feedback' + numeroDesafio);
+            const textareaEl = document.getElementById('solucion' + numeroDesafio);
+            const botonEl = document.getElementById('btn' + numeroDesafio);
+            
+            // Normalizar respuesta del usuario
+            let respuestaUsuario = textareaEl.value.trim(); // Quita espacios al inicio/final
+            respuestaUsuario = respuestaUsuario.replace(/\s*,\s*/g, ', '); // Normaliza espacios alrededor de las comas
+            respuestaUsuario = respuestaUsuario.replace(/\(\s*/g, '('); // Quita espacio después de (
+            respuestaUsuario = respuestaUsuario.replace(/\s*\)/g, ')'); // Quita espacio antes de )
+
+            // 3. Comparar respuestas
+            if (respuestaUsuario === soluciones[index]) {
+                feedbackEl.textContent = '¡Correcto! El mensaje se ha impreso en la consola.';
+                feedbackEl.className = 'feedback success';
+                desafiosCompletados[index] = true;
+                // Deshabilitar área de texto y botón para no poder cambiar respuesta
+                textareaEl.disabled = true;
+                botonEl.disabled = true;
+            } else {
+                feedbackEl.textContent = 'Respuesta incorrecta. Revisa los paréntesis, las comillas y las comas.';
+                feedbackEl.className = 'feedback error';
+            }
+            
+            feedbackEl.classList.remove('hidden'); // Mostrar el feedback
+            revisarProgreso(); // Comprobar si se han completado todos los desafíos
+        }
+
+        // 4. Revisar el progreso general del nivel
+		function revisarProgreso() {
+			const todosCompletados = desafiosCompletados.every(estado => estado === true);
+			const link = document.getElementById('siguienteNivel');
+			if (todosCompletados) {
+				link.classList.remove('hidden');
+			} else {
+				link.classList.add('hidden');
+			}
+		}
+    </script>
+</body>
+</html>

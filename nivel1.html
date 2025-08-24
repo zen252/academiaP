@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Python - Nivel 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🐍 Academia Python</h1>
+    </header>
+
+    <main class="container">
+        <h2>Nivel 1 - Variables</h2>
+
+        <div class="challenge">
+            <p><strong>Desafío 1:</strong> Crea una variable llamada <code>nombre</code> y asígnale el texto "Python".</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Para asignar texto, usa comillas. La sintaxis es: <code>nombre_variable = "tu_texto"</code>
+            </div>
+            <textarea id="solucion1" rows="2" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn1" onclick="verificar(1)">Verificar</button>
+            <div id="feedback1" class="feedback hidden"></div>
+        </div>
+
+        <div class="challenge">
+            <p><strong>Desafío 2:</strong> Ahora, declara una variable llamada <code>version</code> y asígnale el número entero 3.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Para asignar números enteros, no necesitas comillas. La sintaxis es: <code>nombre_variable = numero</code>
+            </div>
+            <textarea id="solucion2" rows="2" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn2" onclick="verificar(2)">Verificar</button>
+            <div id="feedback2" class="feedback hidden"></div>
+        </div>
+
+        <div class="challenge">
+            <p><strong>Desafío 3:</strong> Finalmente, crea una variable <code>año</code> y asígnale el valor 2025.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> ¡Recuerda, los números no llevan comillas!
+            </div>
+            <textarea id="solucion3" rows="2" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn3" onclick="verificar(3)">Verificar</button>
+            <div id="feedback3" class="feedback hidden"></div>
+        </div>
+
+        <a href="nivel2.html" id="siguienteNivel" class="hidden">¡Nivel Completado! Ir al Nivel 2 ></a>
+
+    </main>
+
+    <footer>
+        <p>Desarrollado por: Sebastian Cortazzo Seoane</p>
+		<img src="https://protecciondatos-lopd.com/empresas/wp-content/uploads/2021/05/licencias-creative-commons-02.png" alt="Licencia Creative Commons SA-NC">		
+    </footer>
+
+    <script>
+        // 1. Soluciones correctas y estado de cada desafío
+        const soluciones = [
+            'nombre = "Python"',
+            'version = 3',
+            'año = 2025'
+        ];
+        let desafiosCompletados = [false, false, false];
+
+        // 2. Verificar la respuesta
+        function verificar(numeroDesafio) {
+            const index = numeroDesafio - 1;
+
+            // Obtener elemento del feedback y respuesta del usuario
+            const feedbackEl = document.getElementById('feedback' + numeroDesafio);
+            const textareaEl = document.getElementById('solucion' + numeroDesafio);
+            const botonEl = document.getElementById('btn' + numeroDesafio);
+            
+            // Normalizar respuesta del usuario
+            // trim() quita espacios al inicio/final.
+            // replace(/\s*=\s*/, ' = ') asegura que haya un solo espacio alrededor del igual.
+            const respuestaUsuario = textareaEl.value.trim().replace(/\s*=\s*/g, ' = ');
+
+            // 3. Comparar respuestas
+            if (respuestaUsuario === soluciones[index]) {
+                feedbackEl.textContent = '¡Correcto! ¡Excelente trabajo!';
+                feedbackEl.className = 'feedback success';
+                desafiosCompletados[index] = true;
+                // Deshabilitar área de texto y botón para no poder cambiar respuesta
+                textareaEl.disabled = true;
+                botonEl.disabled = true;
+            } else {
+                feedbackEl.textContent = 'Respuesta incorrecta. Revisa la pista e inténtalo de nuevo. ¡La sintaxis es clave!';
+                feedbackEl.className = 'feedback error';
+            }
+            
+            feedbackEl.classList.remove('hidden'); // Mostrar el feedback
+            revisarProgreso(); // Comprobar si se han completado todos los desafíos
+        }
+
+        // 4. Revisar el progreso del nivel
+		function revisarProgreso() {
+			const todosCompletados = desafiosCompletados.every(estado => estado === true);
+			const link = document.getElementById('siguienteNivel');
+			if (todosCompletados) {
+				link.classList.remove('hidden');
+			} else {
+				link.classList.add('hidden');
+			}
+		}
+    </script>
+</body>
+</html>

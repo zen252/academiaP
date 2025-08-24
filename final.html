@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Python - ¡Felicidades!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🐍 Academia Python</h1>
+    </header>
+
+    <main class="container">
+        <div id="formularioNombre">
+            <h2>¡Misión Cumplida!</h2>
+            <p>Has completado todos los desafíos de la Academia Python. <br>Ingresa tu nombre para generar tu certificado de finalización.</p>
+            <input type="text" id="nombreInput" placeholder="Escribe tu nombre completo" style="width: 60%; padding: 10px; font-size: 1rem;">
+            <button onclick="generarCertificado()">Generar Certificado</button>
+        </div>
+
+        <div id="diploma" class="hidden">
+            <h1>CERTIFICADO DE FINALIZACIÓN</h1>
+            <p style="font-size: 1.2rem;">Este certificado se otorga a:</p>
+            <h2 id="nombreImpreso"></h2>
+            <p>Por haber completado con éxito todos los desafíos de sintaxis y lógica en la <strong>Academia Python</strong>.</p>
+            <p><strong>Fecha de finalización:</strong> <span id="fecha"></span></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Desarrollado por: Sebastian Cortazzo Seoane</p>
+		<img src="https://protecciondatos-lopd.com/empresas/wp-content/uploads/2021/05/licencias-creative-commons-02.png" alt="Licencia Creative Commons SA-NC">		
+    </footer>
+
+    <script>
+        function generarCertificado() {
+            const nombre = document.getElementById('nombreInput').value;
+            
+            // Verificar que el nombre no esté vacío
+            if (nombre.trim() === "") {
+                alert("Por favor, ingresa un nombre para el certificado.");
+                return;
+            }
+
+            // Completar datos del diploma
+            document.getElementById('nombreImpreso').textContent = nombre;
+            
+            // Obtener fecha actual
+            const hoy = new Date();
+            const fechaFormateada = hoy.toLocaleDateString("es-ES", { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('fecha').textContent = fechaFormateada;
+            
+            // Ocultar formulario y mostrar diploma
+            document.getElementById('formularioNombre').classList.add('hidden');
+            document.getElementById('diploma').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

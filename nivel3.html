@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Python - Nivel 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ğŸ Academia Python</h1>
+    </header>
+
+    <main class="container">
+        <h2>Nivel 3 - Entrada de Datos con `input()`</h2>
+
+        <div class="challenge">
+            <p><strong>Desafío 1:</strong> Usa <code>input()</code> para preguntarle al usuario "¿Cuál es tu alias?" y guarda la respuesta en una variable llamada <code>jugador</code>.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> La sintaxis para leer texto es <code>nombre_variable = input("tu_pregunta")</code>. ¡La pregunta va entre comillas!
+            </div>
+            <textarea id="solucion1" rows="2" placeholder="Escribe tu código aquí­..."></textarea>
+            <button id="btn1" onclick="verificar(1)">Verificar</button>
+            <div id="feedback1" class="feedback hidden"></div>
+        </div>
+
+        <div class="challenge">
+            <p><strong>Desafío 2:</strong> Ahora, pide al usuario que ingrese su misión. Usa la pregunta "¿Cuál es tu misión?" y guarda el resultado en una variable llamada <code>mision</code>.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Es la misma estructura que el desafío anterior. ¡No olvides el signo de igual para la asignación!
+            </div>
+            <textarea id="solucion2" rows="2" placeholder="Escribe tu código aquí­..."></textarea>
+            <button id="btn2" onclick="verificar(2)">Verificar</button>
+            <div id="feedback2" class="feedback hidden"></div>
+        </div>
+
+        <div class="challenge">
+            <p><strong>Desafío 3:</strong> La función <code>input()</code> siempre devuelve texto. Para leer un número entero, debes convertirlo. Pide al usuario "Introduce el código de acceso:" y guarda el resultado como un número entero en la variable <code>codigo</code>.</p>
+            <div class="feedback info">
+                <strong>Pista:</strong> Para convertir a entero, "envuelve" la función <code>input()</code> con <code>int()</code>. Sintaxis: <code>variable = int(input("pregunta"))</code>
+            </div>
+            <textarea id="solucion3" rows="2" placeholder="Escribe tu código aquí­..."></textarea>
+            <button id="btn3" onclick="verificar(3)">Verificar</button>
+            <div id="feedback3" class="feedback hidden"></div>
+        </div>
+
+        <a href="nivel4.html" id="siguienteNivel" class="hidden">¡Nivel Completado! Ir al Nivel 4 ></a>
+
+    </main>
+
+    <footer>
+        <p>Desarrollado por: Sebastian Cortazzo Seoane</p>
+		<img src="https://protecciondatos-lopd.com/empresas/wp-content/uploads/2021/05/licencias-creative-commons-02.png" alt="Licencia Creative Commons SA-NC">		
+    </footer>
+	
+	<script>
+        // 1. Soluciones correctas y estado del desafío
+        const soluciones = [
+            'jugador = input("¿Cuál es tu alias?")',
+            'mision = input("¿Cuál es tu misión?")',
+            'codigo = int(input("Introduce el código de acceso:"))'
+        ];
+        let desafiosCompletados = [false, false, false];
+		
+		// Normalizar respuesta del usuario
+		function normalizar(codigo) {
+			return codigo
+				.trim()
+				.replace(/\s*=\s*/g, '=')   // quita espacios alrededor de =
+				.replace(/\s*\+=\s*/g, '+=') // quita espacios alrededor de +=
+				.replace(/\s*!=\s*/g, '!=')   // quita espacios en !=
+				.replace(/\s*for\s*/g, 'for ')
+				.replace(/\s*in\s*/g, ' in ')
+				.replace(/"/g, "'")
+				.replace(/[ \t]+/g, ' ')     // colapsa m¨²ltiples espacios
+				.replace(/\r/g, '');         // quita retornos de carro (Windows)
+		}
+
+        // 2. Verificar la respuesta
+        function verificar(numeroDesafio) {
+            const index = numeroDesafio - 1;
+
+            // Obtener elemento del feedback y respuesta del usuario
+            const feedbackEl = document.getElementById('feedback' + numeroDesafio);
+            const textareaEl = document.getElementById('solucion' + numeroDesafio);
+            const botonEl = document.getElementById('btn' + numeroDesafio);
+            
+            let respuestaUsuario = normalizar(textareaEl.value);
+			let solucionNormalizada = normalizar(soluciones[index]);
+            
+            // 3. Comparar respuestas
+            if (respuestaUsuario === solucionNormalizada) {
+                feedbackEl.textContent = 'Â¡Correcto! Has interceptado los datos del usuario exitosamente.';
+                feedbackEl.className = 'feedback success';
+                desafiosCompletados[index] = true;
+                // Deshabilitar área de texto y botón para no poder cambiar respuesta
+                textareaEl.disabled = true;
+                botonEl.disabled = true;
+            } else {
+                feedbackEl.textContent = 'Sintaxis incorrecta. Revisa la variable, el signo de igual y los parÃ©ntesis de input().';
+                feedbackEl.className = 'feedback error';
+            }
+            
+            feedbackEl.classList.remove('hidden'); // Mostrar el feedback
+            revisarProgreso();// Comprobar si se han completado todos los desafíos
+        }
+
+        // 4. Rrevisar el progreso general del nivel
+		function revisarProgreso() {
+			const todosCompletados = desafiosCompletados.every(estado => estado === true);
+			const link = document.getElementById('siguienteNivel');
+			if (todosCompletados) {
+				link.classList.remove('hidden');
+			} else {
+				link.classList.add('hidden');
+			}
+		}
+    </script>
+<body>
